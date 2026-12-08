@@ -1,0 +1,376 @@
+
+==============================================================================
+PART 1: Linear regression classifier, first run (precode)
+==============================================================================
+Accuracy on the validation set: 0.58
+
+==============================================================================
+PART 1: Tuning the linear regression classifier (unscaled data)
+==============================================================================
+
+Validation accuracy, linear regression classifier (unscaled)
+lr \ epochs           1        3       10       30      100      300     1000     3000    10000
+0.0001            0.604    0.604    0.604    0.604    0.604    0.604    0.490    0.472    0.566
+0.001             0.604    0.604    0.604    0.604    0.488    0.472    0.566    0.626    0.750
+0.01              0.604    0.604    0.470    0.472    0.566    0.626    0.750    0.760    0.760
+0.02              0.604    0.530    0.464    0.530    0.612    0.720    0.760    0.760    0.760
+0.05              0.462    0.446    0.508    0.596    0.696    0.758    0.760    0.760    0.760
+0.1               0.456    0.580    0.542    0.534    0.534    0.534    0.534    0.604    0.604
+Best: lr=0.05, epochs=3000, validation accuracy=0.760, validation MSE=0.1826
+
+With lr=0.2 and 100 epochs the weights become [ 6.79396619e+58 -4.11836989e+59 -5.81476903e+58] (divergence)
+
+==============================================================================
+PART 1: Scaling
+==============================================================================
+Standard scaler fitted on the training set:
+  mean   = [3.89517562 0.77671964]
+  stddev = [3.00373581 1.31741159]
+Scaled training set: mean = [ 0. -0.]  std = [1. 1.]
+Scaled validation set: mean = [0.095 0.005]  std = [1.02  1.031] (close to, but not exactly, 0 and 1)
+
+Validation accuracy, linear regression classifier (standard scaled)
+lr \ epochs           1        3       10       30      100      300     1000     3000    10000
+0.001             0.604    0.604    0.604    0.604    0.604    0.604    0.600    0.762    0.760
+0.01              0.604    0.604    0.604    0.604    0.600    0.762    0.760    0.760    0.760
+0.1               0.604    0.604    0.602    0.760    0.760    0.760    0.760    0.760    0.760
+0.3               0.604    0.602    0.756    0.760    0.760    0.760    0.760    0.760    0.760
+0.5               0.604    0.676    0.760    0.760    0.760    0.760    0.760    0.760    0.760
+1.0               0.760    0.760    0.760    0.760    0.760    0.760    0.760    0.760    0.760
+Best: lr=1.0, epochs=1, validation accuracy=0.760, validation MSE=0.1823
+
+Validation accuracy, linear regression classifier (min-max scaled)
+lr \ epochs           1        3       10       30      100      300     1000     3000    10000
+0.001             0.604    0.604    0.604    0.604    0.604    0.604    0.604    0.604    0.604
+0.01              0.604    0.604    0.604    0.604    0.604    0.604    0.604    0.590    0.702
+0.1               0.604    0.604    0.604    0.604    0.604    0.590    0.702    0.752    0.760
+0.3               0.604    0.604    0.604    0.604    0.590    0.696    0.752    0.760    0.760
+0.5               0.604    0.604    0.604    0.604    0.610    0.748    0.760    0.760    0.760
+1.0               0.488    0.600    0.604    0.590    0.702    0.752    0.760    0.760    0.760
+Best: lr=1.0, epochs=3000, validation accuracy=0.760, validation MSE=0.1826
+
+==============================================================================
+PART 1: Logistic regression (binary set)
+==============================================================================
+
+Validation accuracy (logistic regression, unscaled)
+lr \ tol           0.01    0.001   0.0001    1e-05    1e-06
+0.001             0.562    0.562    0.736    0.752    0.754
+0.01              0.568    0.734    0.752    0.754    0.756
+0.1               0.746    0.754    0.754    0.756    0.760
+0.5               0.572    0.572    0.572    0.572    0.572
+1.0               0.612    0.612    0.612    0.612    0.612
+
+Validation loss (logistic regression, unscaled)
+lr \ tol           0.01    0.001   0.0001    1e-05    1e-06
+0.001            0.6913   0.6833   0.5581   0.5102   0.5036
+0.01             0.6684   0.5573   0.5099   0.4963   0.4918
+0.1              0.5462   0.5083   0.4958   0.4916   0.4902
+0.5              0.7896   0.7896   0.7896   0.7896   0.7896
+1.0              1.3044   1.3044   1.3044   1.3044   1.3044
+
+Number of epochs trained before early stopping (logistic regression, unscaled, max 10000)
+lr \ tol           0.01    0.001   0.0001    1e-05    1e-06
+0.001                 6       36     2231     7522    10000
+0.01                 11      226      759     1595     2814
+0.1                  28       80      166      288      462
+0.5                   7        7        7        7        7
+1.0                   6        6        6        6        6
+Best (logistic regression, unscaled): lr=0.1, tol=1e-06, validation accuracy=0.760, validation loss=0.4902
+
+Validation accuracy (logistic regression, scaled)
+lr \ tol           0.01    0.001   0.0001    1e-05    1e-06
+0.01              0.760    0.762    0.762    0.762    0.760
+0.1               0.762    0.762    0.762    0.760    0.760
+0.5               0.762    0.762    0.760    0.760    0.760
+1.0               0.762    0.762    0.760    0.760    0.760
+2.0               0.762    0.760    0.760    0.760    0.760
+5.0               0.760    0.760    0.760    0.760    0.760
+
+Validation loss (logistic regression, scaled)
+lr \ tol           0.01    0.001   0.0001    1e-05    1e-06
+0.01             0.6892   0.5915   0.5181   0.4976   0.4920
+0.1              0.5796   0.5157   0.4974   0.4919   0.4903
+0.5              0.5164   0.4983   0.4924   0.4904   0.4899
+1.0              0.5074   0.4945   0.4912   0.4901   0.4898
+2.0              0.4981   0.4916   0.4902   0.4898   0.4897
+5.0              0.4912   0.4900   0.4897   0.4896   0.4896
+
+Number of epochs trained before early stopping (logistic regression, scaled, max 10000)
+lr \ tol           0.01    0.001   0.0001    1e-05    1e-06
+0.01                  6      262     1138     2579     4375
+0.1                  32      121      261      440      637
+0.5                  23       48       81      119      157
+1.0                  15       31       48       66       86
+2.0                  11       21       31       39       46
+5.0                   7       11       14       17       22
+Best (logistic regression, scaled): lr=5.0, tol=1e-06, validation accuracy=0.760, validation loss=0.4896
+
+Best logistic regression (scaled): lr=5.0, tol=1e-06, trained for 22 epochs
+  final training loss 0.5272, accuracy 0.720
+  final validation loss 0.4896, accuracy 0.760
+  example of predict_probability() on the first 5 validation points: [0.164 0.541 0.484 0.212 0.583] true classes: [0 1 1 0 1]
+  training loss never increases: True
+  validation loss never increases: True
+  training accuracy: 4 increases, 1 decreases
+  validation accuracy: 2 increases, 1 decreases
+
+==============================================================================
+PART 1: One-vs-rest logistic regression (multi-class set)
+==============================================================================
+
+Validation accuracy, one-vs-rest (unscaled)
+lr \ tol          0.001   0.0001    1e-05    1e-06
+0.001             0.314    0.486    0.642    0.652
+0.01              0.486    0.780    0.836    0.832
+0.05              0.708    0.836    0.854    0.854
+0.1               0.784    0.846    0.858    0.858
+Best (unscaled): lr=0.1, tol=1e-06, validation accuracy=0.858, validation loss=0.7008, epochs trained per binary classifier=[3068, 969, 10000, 675, 1682]
+
+Validation accuracy, one-vs-rest (scaled)
+lr \ tol          0.001   0.0001    1e-05    1e-06
+0.01              0.802    0.832    0.846    0.852
+0.1               0.832    0.856    0.856    0.860
+0.5               0.852    0.854    0.858    0.856
+1.0               0.858    0.856    0.858    0.856
+2.0               0.850    0.860    0.858    0.856
+Best (scaled): lr=2.0, tol=1e-05, validation accuracy=0.858, validation loss=0.6880, epochs trained per binary classifier=[640, 26, 959, 66, 68]
+
+==============================================================================
+PART 1: Multinomial logistic regression (softmax)
+==============================================================================
+
+Validation accuracy (softmax, unscaled)
+lr \ tol          0.001   0.0001    1e-05    1e-06
+0.001             0.342    0.684    0.714    0.714
+0.01              0.684    0.808    0.834    0.834
+0.05              0.786    0.854    0.860    0.860
+0.1               0.808    0.860    0.864    0.864
+
+Validation loss (softmax, unscaled)
+lr \ tol          0.001   0.0001    1e-05    1e-06
+0.001            1.3668   0.9768   0.9368   0.9368
+0.01             0.9762   0.6867   0.6287   0.6287
+0.05             0.7547   0.5764   0.5239   0.5239
+0.1              0.6857   0.5452   0.5065   0.5065
+
+Number of epochs trained before early stopping (softmax, unscaled, max 10000)
+lr \ tol          0.001   0.0001    1e-05    1e-06
+0.001               424     7875    10000    10000
+0.01                790     5666    10000    10000
+0.05                653     3809    10000    10000
+0.1                 571     3134    10000    10000
+Best (softmax, unscaled): lr=0.1, tol=1e-05, validation accuracy=0.864, validation loss=0.5065
+
+Validation accuracy (softmax, scaled)
+lr \ tol          0.001   0.0001    1e-05    1e-06
+0.01              0.806    0.852    0.862    0.862
+0.1               0.852    0.866    0.860    0.862
+0.5               0.864    0.862    0.860    0.862
+1.0               0.866    0.860    0.862    0.862
+2.0               0.866    0.860    0.862    0.864
+
+Validation loss (softmax, scaled)
+lr \ tol          0.001   0.0001    1e-05    1e-06
+0.01             0.9090   0.6417   0.5874   0.5874
+0.1              0.6408   0.5230   0.5050   0.5054
+0.5              0.5427   0.5056   0.5088   0.5150
+1.0              0.5224   0.5050   0.5109   0.5162
+2.0              0.5109   0.5062   0.5129   0.5172
+
+Number of epochs trained before early stopping (softmax, scaled, max 10000)
+lr \ tol          0.001   0.0001    1e-05    1e-06
+0.01                946     5624    10000    10000
+0.1                 566     2869     8771    10000
+0.5                 377     1307     3137     5829
+1.0                 290      882     1935     3380
+2.0                 216      577     1169     1935
+Best (softmax, scaled): lr=2.0, tol=0.001, validation accuracy=0.866, validation loss=0.5109
+
+Best softmax classifier trained for 216 epochs
+
+Comparison on the validation set: one-vs-rest 0.858, softmax 0.866
+
+==============================================================================
+PART 2: First non-linear classifier (MLP with linear output)
+==============================================================================
+
+Validation accuracy, MLP with linear output, dim_hidden=6 (unscaled)
+lr \ epochs         100     1000     3000    10000
+0.0001            0.804    0.874    0.888    0.896
+0.0005            0.858    0.810    0.862    0.890
+0.001             0.862    0.854    0.860    0.868
+0.002             0.604    0.604    0.604    0.604
+
+Validation accuracy, MLP with linear output, dim_hidden=6 (scaled)
+lr \ epochs         100     1000     3000    10000
+0.0001            0.728    0.782    0.786    0.900
+0.0005            0.782    0.780    0.908    0.906
+0.001             0.766    0.910    0.908    0.902
+0.002             0.604    0.604    0.604    0.604
+
+Validation accuracy, MLP with linear output, dim_hidden=12 (scaled)
+lr \ epochs         100     1000     3000    10000
+0.0001            0.728    0.786    0.816    0.910
+0.0005            0.776    0.904    0.902    0.906
+0.001             0.768    0.886    0.890    0.898
+0.002             0.604    0.604    0.604    0.604
+
+Chosen first MLP: dim_hidden=6, lr=0.001, epochs=10000 (scaled): validation accuracy 0.902
+
+==============================================================================
+PART 2: Improved binary MLP (logistic output, cross-entropy)
+==============================================================================
+
+Validation accuracy / validation loss / epochs trained (binary MLP, scaled, max 10000 epochs)
+dim_hidden  lr                    tol=0.0001               tol=1e-05               tol=1e-06
+3           1.0        0.906 / 0.246 /  3015   0.906 / 0.244 /  8324   0.906 / 0.244 / 10000
+3           2.0        0.906 / 0.245 /  2013   0.906 / 0.244 /  5713   0.906 / 0.245 / 10000
+3           5.0        0.908 / 0.244 /  1225   0.906 / 0.245 /  3449   0.906 / 0.247 /  9374
+6           1.0        0.906 / 0.248 /  3452   0.908 / 0.239 / 10000   0.908 / 0.239 / 10000
+6           2.0        0.908 / 0.243 /  2593   0.908 / 0.239 /  6720   0.908 / 0.239 / 10000
+6           5.0        0.936 / 0.195 /  2263   0.936 / 0.191 /  3302   0.936 / 0.190 / 10000
+12          1.0        0.908 / 0.247 /  3187   0.908 / 0.235 / 10000   0.908 / 0.235 / 10000
+12          2.0        0.908 / 0.242 /  2309   0.936 / 0.192 /  9007   0.936 / 0.191 / 10000
+12          5.0        0.936 / 0.198 /  2585   0.936 / 0.189 /  6572   0.936 / 0.188 / 10000
+24          1.0        0.906 / 0.248 /  4784   0.920 / 0.212 / 10000   0.920 / 0.212 / 10000
+24          2.0        0.912 / 0.242 /  3472   0.908 / 0.239 /  8683   0.908 / 0.239 / 10000
+24          5.0        0.936 / 0.198 /  2898   0.934 / 0.189 /  7264   0.936 / 0.188 / 10000
+Best (binary MLP, scaled): lr=5.0, dim_hidden=12, tol=1e-06, validation accuracy=0.936, validation loss=0.1880, epochs=10000
+
+The same search on unscaled data (smaller grid):
+
+Validation accuracy / validation loss / epochs trained (binary MLP, unscaled, max 10000 epochs)
+dim_hidden  lr                     tol=1e-05
+6           0.1        0.896 / 0.288 / 10000
+6           0.5        0.870 / 0.308 /  2220
+6           1.0        0.862 / 0.350 /   379
+12          0.1        0.898 / 0.287 / 10000
+12          0.5        0.844 / 0.331 /   910
+12          1.0        0.810 / 0.382 /   218
+Best (binary MLP, unscaled): lr=0.1, dim_hidden=12, tol=1e-05, validation accuracy=0.898, validation loss=0.2872, epochs=10000
+
+Best binary MLP trained for 10000 epochs
+  final training loss 0.2166, accuracy 0.904
+  final validation loss 0.1880, accuracy 0.936
+  predict_probability() on the first 5 validation points: [0.021 0.94  0.89  0.052 0.923] true classes: [0 1 1 0 1]
+  training loss never increases: False
+  validation loss never increases: False
+
+10 runs with the best settings and different random initialisations:
+ run  train acc    val acc   epochs
+   1      0.905      0.934    10000
+   2      0.903      0.936    10000
+   3      0.908      0.936     4249
+   4      0.905      0.936    10000
+   5      0.908      0.934    10000
+   6      0.908      0.934    10000
+   7      0.904      0.936    10000
+   8      0.906      0.940    10000
+   9      0.907      0.936    10000
+  10      0.903      0.936    10000
+Training accuracy:   mean 0.9057, std 0.0019
+Validation accuracy: mean 0.9358, std 0.0017
+Epochs trained:      mean 9425, std 1725
+
+==============================================================================
+PART 2: Multi-class neural network
+==============================================================================
+Sanity check on (X, t2) with the binary settings: validation accuracy 0.936 (binary MLP: 0.936)
+
+Validation accuracy / validation loss / epochs trained (multi-class MLP, scaled, max 10000 epochs)
+dim_hidden  lr                    tol=0.0001               tol=1e-05               tol=1e-06
+3           1.0        0.872 / 0.431 /  4350   0.876 / 0.433 / 10000   0.876 / 0.433 / 10000
+3           2.0        0.874 / 0.431 /  3480   0.880 / 0.430 / 10000   0.880 / 0.430 / 10000
+3           5.0        0.874 / 0.403 /  1535   0.874 / 0.403 /  1535   0.874 / 0.403 /  1535
+6           1.0        0.870 / 0.383 /  4169   0.880 / 0.365 /  9746   0.880 / 0.365 / 10000
+6           2.0        0.878 / 0.374 /  3231   0.882 / 0.362 /  9042   0.882 / 0.361 / 10000
+6           5.0        0.878 / 0.363 /  1224   0.882 / 0.366 /  5863   0.882 / 0.369 /  7703
+12          1.0        0.878 / 0.362 /  3690   0.880 / 0.365 / 10000   0.880 / 0.365 / 10000
+12          2.0        0.880 / 0.361 /  2170   0.876 / 0.374 / 10000   0.876 / 0.374 / 10000
+12          5.0        0.882 / 0.360 /  1303   0.884 / 0.360 /  1778   0.884 / 0.360 /  1788
+24          1.0        0.880 / 0.365 /  2829   0.882 / 0.362 /  9287   0.882 / 0.363 / 10000
+24          2.0        0.880 / 0.356 /  2454   0.884 / 0.365 / 10000   0.884 / 0.365 / 10000
+24          5.0        0.880 / 0.362 /  1365   0.874 / 0.386 /  8135   0.872 / 0.386 /  8138
+Best (multi-class MLP, scaled): lr=5.0, dim_hidden=12, tol=0.0001, validation accuracy=0.882, validation loss=0.3600, epochs=1303
+
+Best multi-class MLP trained for 1303 epochs, validation accuracy 0.882
+
+10 runs with the best settings:
+ run  train acc    val acc   epochs
+   1      0.867      0.880     1460
+   2      0.868      0.880     1795
+   3      0.867      0.884     1208
+   4      0.862      0.884     1258
+   5      0.871      0.882     1151
+   6      0.870      0.880     1385
+   7      0.867      0.880     1077
+   8      0.867      0.878     1390
+   9      0.866      0.884     1230
+  10      0.866      0.882     1348
+Training accuracy:   mean 0.8671, std 0.0023
+Validation accuracy: mean 0.8814, std 0.0020
+Epochs trained:      mean 1330, std 191
+
+==============================================================================
+PART 3: Final testing
+==============================================================================
+Settings used (all models trained on the standard scaled training set):
+  linreg: {'lr': 1.0, 'epochs': 1}
+  logreg: {'lr': 5.0, 'tol': 1e-06}
+  mlp_binary: {'lr': 5.0, 'dim_hidden': 12, 'tol': 1e-06}
+  ovr: {'lr': 2.0, 'tol': 1e-05}
+  softmax: {'lr': 2.0, 'tol': 0.001}
+  mlp_multi: {'lr': 5.0, 'dim_hidden': 12, 'tol': 0.0001}
+
+==============================================================================
+PART 3: Binary task (X, t2)
+==============================================================================
+
+Accuracy
+                                     train  validation        test
+Linear regression                    0.718       0.760       0.726
+Logistic regression                  0.720       0.760       0.728
+MLP (binary)                         0.904       0.936       0.902
+
+Precision / recall for class 1
+                                           train        validation              test
+Linear regression                  0.655 / 0.642     0.688 / 0.722     0.660 / 0.629
+Logistic regression                0.658 / 0.642     0.688 / 0.722     0.663 / 0.629
+MLP (binary)                       0.849 / 0.928     0.892 / 0.955     0.839 / 0.929
+
+Share of class 1 in each split: train 0.405, validation 0.396, test 0.394
+
+==============================================================================
+PART 3: Multi-class task (X, t_multi)
+==============================================================================
+
+Accuracy
+                                     train  validation        test
+One-vs-rest log. regression          0.845       0.858       0.830
+Multinomial log. regression          0.843       0.866       0.832
+MLP (multi-class)                    0.866       0.882       0.838
+
+Confusion matrix on the test set, One-vs-rest log. regression (rows: true, columns: predicted)
+           0     1     2     3     4
+     0    79     2     0    10     0
+     1     8    70    15    13    10
+     2     0     3    87     0     6
+     3     4    10     0    93     0
+     4     0     1     3     0    86
+
+Confusion matrix on the test set, Multinomial log. regression (rows: true, columns: predicted)
+           0     1     2     3     4
+     0    76     3     0    12     0
+     1     8    69    14    14    11
+     2     0     2    87     0     7
+     3     3     7     0    97     0
+     4     0     0     3     0    87
+
+Confusion matrix on the test set, MLP (multi-class) (rows: true, columns: predicted)
+           0     1     2     3     4
+     0    79     3     0     9     0
+     1     9    71    16    12     8
+     2     0     4    85     0     7
+     3     5     5     0    97     0
+     4     0     1     2     0    87
